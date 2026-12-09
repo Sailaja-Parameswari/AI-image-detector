@@ -1,0 +1,22 @@
+# Large datasets (not needed in the repo)
+_cifake_data/
+_realworld_data/
+CIFAKE_test_images/
+
+# Build bundles / zips
+*.zip
+
+# Duplicate model backup
+milestone3/artifacts_cifake_backup/
+
+# Python / env / caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.claude/

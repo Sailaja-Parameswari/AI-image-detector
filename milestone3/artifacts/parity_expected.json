@@ -1,0 +1,14 @@
+{
+  "sample1_FAKE.jpg": {
+    "true_label": "FAKE",
+    "p_real": 0.000529
+  },
+  "sample2_FAKE.jpg": {
+    "true_label": "FAKE",
+    "p_real": 0.575868
+  },
+  "sample3_FAKE.jpg": {
+    "true_label": "FAKE",
+    "p_real": 0.025944
+  }
+}

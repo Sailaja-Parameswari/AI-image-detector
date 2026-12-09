@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Generated Image Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>AI-Generated Image Detector</h1>
+    <p class="sub">Upload an image and the model estimates whether it is a real photograph or AI-generated.</p>
+
+    <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+      <label class="filebox">
+        <input type="file" name="image" accept=".png,.jpg,.jpeg,.bmp,.webp">
+        <span>Choose an image…</span>
+      </label>
+      <button type="submit">Analyse image</button>
+    </form>
+
+    {% if error %}
+      <div class="error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+      <section class="result">
+        <div class="result-grid">
+          {% if image_data %}
+            <img class="preview" src="{{ image_data }}" alt="uploaded image">
+          {% endif %}
+          <div class="verdict">
+            <div class="label {{ 'real' if result.is_real else 'fake' }}">{{ result.label }}</div>
+            <div class="confidence">Confidence: <strong>{{ '%.1f'|format(result.confidence * 100) }}%</strong></div>
+
+            <div class="bar" title="P(real) = {{ '%.3f'|format(result.p_real) }}">
+              <div class="bar-fill" style="width: {{ '%.1f'|format(result.p_real * 100) }}%"></div>
+            </div>
+            <div class="probs">
+              <span>Real: {{ '%.3f'|format(result.p_real) }}</span>
+              <span>AI: {{ '%.3f'|format(result.p_fake) }}</span>
+            </div>
+            <div class="timing">Prediction time: {{ '%.0f'|format(result.inference_ms) }} ms (CPU)</div>
+            {% if filename %}<div class="fname">File: {{ filename }}</div>{% endif %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
+    <p class="honest">{{ honest }}</p>
+  </main>
+</body>
+</html>
