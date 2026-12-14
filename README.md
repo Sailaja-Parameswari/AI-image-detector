@@ -1,14 +1,12 @@
-# AI-Generated Image Detector — Milestone 2 (Core Machine Learning)
+# AI-Generated Image Detector
 
-**Student:** M. Sailaja Parameswari (A00099925) · University of Roehampton
-**Module:** Deep Learning Applications
 
 Telling apart **real photographs** and **AI-generated images** on the **CIFAKE** dataset
 (real = CIFAR-10 photos, fake = Stable-Diffusion images; 120,000 images at 32×32, balanced 50/50).
 
 ## What this milestone delivers
 
-A single notebook — **`AI-Image-Detector-Milestone2.ipynb`** — that runs top-to-bottom and contains, in order:
+A single notebook — **`AI-Image-Detector.ipynb`** — that runs top-to-bottom and contains, in order:
 
 1. **Data loading & exploration** — class balance, sample images, quality checks (size, colour mode, corrupt files, duplicates).
 2. **Preprocessing & augmentation** — each transform with a one-line reason.
